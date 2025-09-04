@@ -14,6 +14,7 @@ pub fn draw_grid(d: &mut RaylibDrawHandle, board: &Board) {
             Color::LIGHTGRAY,
         );
     }
+
     for y in 0..=board.height {
         d.draw_line(
             0,

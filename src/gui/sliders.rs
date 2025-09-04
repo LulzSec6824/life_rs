@@ -18,6 +18,7 @@ pub fn draw_sliders(d: &mut RaylibDrawHandle, board: &mut Board, state: &mut Gui
         "",
     );
     let ups_label = format!("{:.0} UPS", state.updates_per_second);
+
     d.gui_slider_bar(
         Rectangle::new(
             get_responsive_x(1070.0),
@@ -32,6 +33,7 @@ pub fn draw_sliders(d: &mut RaylibDrawHandle, board: &mut Board, state: &mut Gui
         60.0,
     );
     let density_label = format!("{:.2}", state.cell_density);
+
     d.gui_slider(
         Rectangle::new(
             get_responsive_x(1070.0),
@@ -45,6 +47,7 @@ pub fn draw_sliders(d: &mut RaylibDrawHandle, board: &mut Board, state: &mut Gui
         0.05,
         0.95,
     );
+
     if d.gui_button(
         Rectangle::new(
             get_responsive_x(1070.0),

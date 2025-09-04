@@ -4,8 +4,8 @@ pub struct GuiState {
     pub cell_density: f32,
 }
 
-impl GuiState {
-    pub fn new() -> Self {
+impl Default for GuiState {
+    fn default() -> Self {
         Self {
             paused: true,
             updates_per_second: 10.0,
