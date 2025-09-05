@@ -1,7 +1,5 @@
-use crate::{
-    Board, WINDOW_HEIGHT,
-    gui::{responsive::get_responsive_x, state::GuiState},
-};
+use crate::gui::widgets::get_responsive_x;
+use crate::{Board, WINDOW_HEIGHT, gui::state::GuiState};
 use raylib::{
     prelude::{RaylibDrawHandle, Rectangle},
     rgui::RaylibDrawGui,
@@ -20,6 +18,7 @@ pub fn draw_controls(d: &mut RaylibDrawHandle, board: &mut Board, state: &mut Gu
     ) {
         state.paused = !state.paused;
     }
+
     if d.gui_button(
         Rectangle::new(
             get_responsive_x(570.0),
@@ -32,6 +31,7 @@ pub fn draw_controls(d: &mut RaylibDrawHandle, board: &mut Board, state: &mut Gu
     {
         board.step();
     }
+
     if d.gui_button(
         Rectangle::new(
             get_responsive_x(690.0),
@@ -44,6 +44,7 @@ pub fn draw_controls(d: &mut RaylibDrawHandle, board: &mut Board, state: &mut Gu
         board.clear();
         state.paused = true;
     }
+
     d.gui_button(
         Rectangle::new(
             get_responsive_x(210.0),

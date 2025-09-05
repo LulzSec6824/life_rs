@@ -1,9 +1,10 @@
 use crate::{
-    Board,
-    gui::{responsive::get_responsive_x, state::GuiState},
+    Board, WINDOW_HEIGHT,
+    gui::{state::GuiState, widgets::get_responsive_x},
 };
 use raylib::{
-    prelude::{RaylibDrawHandle, Rectangle},
+    color::Color,
+    prelude::{RaylibDraw as _, RaylibDrawHandle, Rectangle},
     rgui::RaylibDrawGui,
 };
 
@@ -12,7 +13,7 @@ pub fn draw_sliders(d: &mut RaylibDrawHandle, board: &mut Board, state: &mut Gui
         Rectangle::new(
             get_responsive_x(1010.0),
             550.0,
-            get_responsive_x(300.0),
+            crate::gui::widgets::get_responsive_x(300.0),
             180.0,
         ),
         "",
@@ -60,15 +61,12 @@ pub fn draw_sliders(d: &mut RaylibDrawHandle, board: &mut Board, state: &mut Gui
         board.randomize(state.cell_density);
         state.paused = true;
     }
-
     let gen_text = format!("Gen: {}", board.generation);
-    d.gui_label(
-        Rectangle::new(
-            get_responsive_x(1070.0),
-            700.0,
-            get_responsive_x(160.0),
-            20.0,
-        ),
+    d.draw_text(
         gen_text.as_str(),
-    );
+        920,
+        WINDOW_HEIGHT - 110,
+        10,
+        Color::BLACK,
+    )
 }
