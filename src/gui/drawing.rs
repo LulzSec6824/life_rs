@@ -1,8 +1,10 @@
-use crate::{Board, CELL_SIZE, WINDOW_HEIGHT, WINDOW_WIDTH};
+use crate::{
+    Board, CELL_SIZE, GuiState, WINDOW_HEIGHT, WINDOW_WIDTH, draw_controls, func::metrics,
+    gui::sliders,
+};
 use raylib::prelude::{Color, RaylibDraw, RaylibDrawHandle, Rectangle};
 
 pub fn draw_grid(d: &mut RaylibDrawHandle, board: &Board) {
-    let grid_width = WINDOW_WIDTH;
     let grid_height = WINDOW_HEIGHT - 120;
 
     for x in 0..=board.width {
@@ -19,7 +21,7 @@ pub fn draw_grid(d: &mut RaylibDrawHandle, board: &Board) {
         d.draw_line(
             0,
             60 + y as i32 * CELL_SIZE,
-            grid_width,
+            WINDOW_HEIGHT,
             60 + y as i32 * CELL_SIZE,
             Color::LIGHTGRAY,
         );
@@ -63,4 +65,15 @@ pub fn draw_game(d: &mut RaylibDrawHandle, board: &Board) {
     draw_cells(d, board);
     draw_header(d);
     draw_footer(d);
+}
+
+pub fn draw_gui(
+    d: &mut RaylibDrawHandle,
+    board: &mut Board,
+    state: &mut GuiState,
+    metrics: &metrics::PerformanceMetrics,
+) {
+    sliders::draw_sliders(d, board, state);
+    draw_controls(d, board, state);
+    sliders::draw_metrics(d, metrics);
 }

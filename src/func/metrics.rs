@@ -26,10 +26,10 @@ impl PerformanceMetrics {
     pub fn end_frame(&mut self) {
         let end_time = Instant::now();
         let elapsed = end_time.duration_since(self.frame_start);
-        self.frame_time = elapsed.as_secs_f64() * 1000.0; // in milliseconds
+        self.frame_time = elapsed.as_secs_f64() * 1000.0; // in ms
 
         self.frame_count += 1;
-        // Update running average
+        // avg update
         self.avg_frame_time = (self.avg_frame_time * (self.frame_count - 1) as f64
             + self.frame_time)
             / self.frame_count as f64;

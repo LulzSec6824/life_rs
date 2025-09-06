@@ -1,4 +1,6 @@
-use ::game::*;
+use rustlife::{
+    Game, PerformanceMetrics, WINDOW_HEIGHT, WINDOW_WIDTH, draw_game, draw_gui, handle_input,
+};
 
 fn main() {
     let (mut rl, thread) = raylib::init()
@@ -7,7 +9,7 @@ fn main() {
         .build();
 
     let mut game = Game::default();
-    let mut metrics = gui::metrics::PerformanceMetrics::default();
+    let mut metrics = PerformanceMetrics::default();
 
     rl.set_target_fps(60);
 

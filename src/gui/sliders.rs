@@ -1,7 +1,4 @@
-use crate::{
-    Board, WINDOW_HEIGHT,
-    gui::{state::GuiState, widgets::get_responsive_x},
-};
+use crate::{Board, GuiState, PerformanceMetrics, WINDOW_HEIGHT};
 use raylib::{
     color::Color,
     prelude::{RaylibDraw as _, RaylibDrawHandle, Rectangle},
@@ -9,24 +6,11 @@ use raylib::{
 };
 
 pub fn draw_sliders(d: &mut RaylibDrawHandle, board: &mut Board, state: &mut GuiState) {
-    d.gui_panel(
-        Rectangle::new(
-            get_responsive_x(1010.0),
-            550.0,
-            crate::gui::widgets::get_responsive_x(300.0),
-            180.0,
-        ),
-        "",
-    );
+    d.gui_panel(Rectangle::new(910.0, 550.0, 300.0, 180.0), "");
     let ups_label = format!("{:.0} UPS", state.updates_per_second);
 
     d.gui_slider_bar(
-        Rectangle::new(
-            get_responsive_x(1070.0),
-            570.0,
-            get_responsive_x(160.0),
-            20.0,
-        ),
+        Rectangle::new(970.0, 570.0, 160.0, 20.0),
         "Speed",
         ups_label.as_str(),
         &mut state.updates_per_second,
@@ -36,12 +20,7 @@ pub fn draw_sliders(d: &mut RaylibDrawHandle, board: &mut Board, state: &mut Gui
     let density_label = format!("{:.2}", state.cell_density);
 
     d.gui_slider(
-        Rectangle::new(
-            get_responsive_x(1070.0),
-            610.0,
-            get_responsive_x(160.0),
-            20.0,
-        ),
+        Rectangle::new(970.0, 610.0, 160.0, 20.0),
         "#",
         density_label.as_str(),
         &mut state.cell_density,
@@ -49,15 +28,7 @@ pub fn draw_sliders(d: &mut RaylibDrawHandle, board: &mut Board, state: &mut Gui
         0.95,
     );
 
-    if d.gui_button(
-        Rectangle::new(
-            get_responsive_x(1070.0),
-            650.0,
-            get_responsive_x(160.0),
-            30.0,
-        ),
-        "Randomize",
-    ) {
+    if d.gui_button(Rectangle::new(970.0, 650.0, 160.0, 30.0), "Randomize") {
         board.randomize(state.cell_density);
         state.paused = true;
     }
@@ -69,4 +40,17 @@ pub fn draw_sliders(d: &mut RaylibDrawHandle, board: &mut Board, state: &mut Gui
         10,
         Color::BLACK,
     )
+}
+
+pub fn draw_metrics(d: &mut RaylibDrawHandle, metrics: &PerformanceMetrics) {
+    let fps = d.get_fps();
+    let metrics_text = metrics.get_performance_info(fps.try_into().unwrap());
+
+    d.draw_text(
+        metrics_text.as_str(),
+        803,
+        WINDOW_HEIGHT - 110,
+        10,
+        Color::BLACK,
+    );
 }
