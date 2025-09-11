@@ -3,7 +3,7 @@ use std::path::Path;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     const FONT_FILE: &str = "src/resource/Ubuntu-Regular.ttf";
-    const FONT_EXPORT: &str = "src/gui/font_ubuntu.rs";
+    const FONT_EXPORT: &str = "src/gui/font_ubuntu.h";
 
     // Check if font file exists
     if !Path::new(FONT_FILE).exists() {
